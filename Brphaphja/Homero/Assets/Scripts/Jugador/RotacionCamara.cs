@@ -33,7 +33,6 @@ public class RotacionCamara : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Movimiento del ratón
         float mouseX = Input.GetAxis("Mouse X") * sensibilidadX * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * sensibilidadY * Time.deltaTime;
 
@@ -42,15 +41,12 @@ public class RotacionCamara : MonoBehaviour
 
         rotY = Mathf.Clamp(rotY, minY, maxY);
 
-        // Rotación final
         Quaternion rot = Quaternion.Euler(rotY, rotX, 0f);
 
-        // Posición de la cámara alrededor del objetivo
         Vector3 offset = rot * new Vector3(0, altura, -distancia);
 
         transform.position = objetivo.position + offset;
 
-        // Mirar al objetivo
         transform.LookAt(objetivo);
     }
 
